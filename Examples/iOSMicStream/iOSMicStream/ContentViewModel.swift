@@ -199,6 +199,10 @@ class ContentViewModel: ObservableObject {
                 }
                 audioPlayer.delegate = self.audioPlayerDelegate
                 
+                // Prepare the audio player before updating UI state
+                audioPlayer.prepareToPlay()
+                
+                // Update UI state and start playing
                 DispatchQueue.main.async {
                     self.isPlayingTTS = true
                     self.isTTSLoading = false
