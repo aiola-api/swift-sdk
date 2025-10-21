@@ -25,15 +25,15 @@ final class AiolaClientIntegrationTests: XCTestCase {
     func testAiolaClientInitializationWithSessionToken() async throws {
         let sessionResponse = try await AiolaClient.getSessionToken(
             apiKey: IntegrationTestConfig.apiKey,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         let client = try AiolaClient(
             sessionToken: sessionResponse.sessionToken,
-            baseURL: IntegrationTestConfig.devBaseURL,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            baseURL: IntegrationTestConfig.baseURL,
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         XCTAssertNotNil(client)
@@ -50,15 +50,15 @@ final class AiolaClientIntegrationTests: XCTestCase {
     func testAiolaClientStaticMethods() async throws {
         let sessionResponse = try await AiolaClient.getSessionToken(
             apiKey: IntegrationTestConfig.apiKey,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         XCTAssertNotNil(sessionResponse)
         
         let closeResponse = try await AiolaClient.closeSession(
             sessionToken: sessionResponse.sessionToken,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL
+            authBaseURL: IntegrationTestConfig.authBaseURL
         )
         
         validateCloseSessionResponse(closeResponse)
@@ -67,9 +67,9 @@ final class AiolaClientIntegrationTests: XCTestCase {
     func testAiolaClientEndToEndWorkflow() async throws {
         let client = try AiolaClient(
             apiKey: IntegrationTestConfig.apiKey,
-            baseURL: IntegrationTestConfig.devBaseURL,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            baseURL: IntegrationTestConfig.baseURL,
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         let sttClient = client.stt
@@ -92,24 +92,24 @@ final class AiolaClientIntegrationTests: XCTestCase {
     func testCustomBaseURLConfigurationActuallyUsed() async throws {
         let client = try AiolaClient(
             apiKey: IntegrationTestConfig.apiKey,
-            baseURL: IntegrationTestConfig.devBaseURL,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            baseURL: IntegrationTestConfig.baseURL,
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         XCTAssertNotNil(client)
         
         let sessionResponse = try await AiolaClient.getSessionToken(
             apiKey: IntegrationTestConfig.apiKey,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         XCTAssertNotNil(sessionResponse)
         
         let closeResponse = try await AiolaClient.closeSession(
             sessionToken: sessionResponse.sessionToken,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL
+            authBaseURL: IntegrationTestConfig.authBaseURL
         )
         validateCloseSessionResponse(closeResponse)
     }

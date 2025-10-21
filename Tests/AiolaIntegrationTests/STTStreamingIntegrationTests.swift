@@ -8,13 +8,13 @@ final class STTStreamingIntegrationTests: XCTestCase {
         let httpClient = HTTPClient()
         let options = AiolaClientOptions(
             sessionToken: sessionToken,
-            baseURL: IntegrationTestConfig.devBaseURL,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            baseURL: IntegrationTestConfig.baseURL,
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         let authClient = AuthClient(
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID,
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID,
             httpClient: httpClient
         )
         return STTClient(options: options, authClient: authClient, httpClient: httpClient)
@@ -38,8 +38,8 @@ final class STTStreamingIntegrationTests: XCTestCase {
     func testRealAudioStreaming() async throws {
         let sessionResponse = try await AuthClient.createSession(
             apiKey: IntegrationTestConfig.apiKey,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         let sttClient = createSTTClient(sessionToken: sessionResponse.sessionToken)
@@ -112,8 +112,8 @@ final class STTStreamingIntegrationTests: XCTestCase {
     func testStreamingWithVadConfig() async throws {
         let sessionResponse = try await AuthClient.createSession(
             apiKey: IntegrationTestConfig.apiKey,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         let sttClient = createSTTClient(sessionToken: sessionResponse.sessionToken)
@@ -183,8 +183,8 @@ final class STTStreamingIntegrationTests: XCTestCase {
     func testStreamingWithTranslation() async throws {
         let sessionResponse = try await AuthClient.createSession(
             apiKey: IntegrationTestConfig.apiKey,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         let sttClient = createSTTClient(sessionToken: sessionResponse.sessionToken)
@@ -257,8 +257,8 @@ final class STTStreamingIntegrationTests: XCTestCase {
     func testStreamingWithSetKeywords() async throws {
         let sessionResponse = try await AuthClient.createSession(
             apiKey: IntegrationTestConfig.apiKey,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         let sttClient = createSTTClient(sessionToken: sessionResponse.sessionToken)

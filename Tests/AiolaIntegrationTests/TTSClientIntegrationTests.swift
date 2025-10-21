@@ -7,13 +7,13 @@ final class TTSClientIntegrationTests: XCTestCase {
         let httpClient = HTTPClient()
         let options = AiolaClientOptions(
             sessionToken: sessionToken,
-            baseURL: IntegrationTestConfig.devBaseURL,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            baseURL: IntegrationTestConfig.baseURL,
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         let authClient = AuthClient(
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID,
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID,
             httpClient: httpClient
         )
         return TTSClient(options: options, authClient: authClient, httpClient: httpClient)
@@ -29,8 +29,8 @@ final class TTSClientIntegrationTests: XCTestCase {
         
         let sessionResponse = try await AuthClient.createSession(
             apiKey: IntegrationTestConfig.apiKey,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         let ttsClient = createTTSClient(sessionToken: sessionResponse.sessionToken)
@@ -65,8 +65,8 @@ final class TTSClientIntegrationTests: XCTestCase {
         
         let sessionResponse = try await AuthClient.createSession(
             apiKey: IntegrationTestConfig.apiKey,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         let ttsClient = createTTSClient(sessionToken: sessionResponse.sessionToken)
@@ -84,8 +84,8 @@ final class TTSClientIntegrationTests: XCTestCase {
         
         let sessionResponse = try await AuthClient.createSession(
             apiKey: IntegrationTestConfig.apiKey,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         let ttsClient = createTTSClient(sessionToken: sessionResponse.sessionToken)

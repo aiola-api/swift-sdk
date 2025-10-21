@@ -14,8 +14,8 @@ final class AuthClientIntegrationTests: XCTestCase {
         
         let response = try await AuthClient.createSession(
             apiKey: IntegrationTestConfig.apiKey,
-            authBaseURL: IntegrationTestConfig.devAuthBaseURL,
-            workflowID: IntegrationTestConfig.devWorkflowID
+            authBaseURL: IntegrationTestConfig.authBaseURL,
+            workflowID: IntegrationTestConfig.workflowID
         )
         
         validateSessionResponse(response)

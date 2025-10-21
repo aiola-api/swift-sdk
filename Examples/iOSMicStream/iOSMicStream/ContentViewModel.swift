@@ -255,7 +255,12 @@ class ContentViewModel: ObservableObject {
                 
                 // Initialize client if needed
                 if aiolaClient == nil {
-                    aiolaClient = try AiolaClient(apiKey: apiKey)
+                    let sessionResponse = try await AiolaClient.getSessionToken(
+                        apiKey: apiKey
+                    )
+                    aiolaClient = try AiolaClient(
+                        sessionToken: sessionResponse.sessionToken
+                    )
                 }
                 
                 guard let client = aiolaClient else {
