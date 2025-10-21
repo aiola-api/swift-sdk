@@ -1,0 +1,12 @@
+.DS_Store
+/.build
+/Packages
+xcuserdata/
+DerivedData/
+.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+.swiftpm/xcode/xcuserdata/
+.cursorrules.local
+.netrc
+Package.resolved
+**/Package.resolved
+**/contents.xcworkspacedata
